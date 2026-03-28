@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐱 Crazy Animal Stickers for WhatsApp</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#333;min-height:100vh}
+        .header{text-align:center;padding:3rem 1rem;background:rgba(255,255,255,.1);backdrop-filter:blur(20px);color:white}
+        .header h1{font-size:2.8rem;margin-bottom:.5rem;text-shadow:0 4px 20px rgba(0,0,0,.3)}
+        .header p{font-size:1.3rem;opacity:.95}
+        .container{max-width:1300px;margin:0 auto;padding:2rem}
+        .stats{text-align:center;color:white;font-size:1.3rem;font-weight:700;margin-bottom:2rem;padding:1rem;background:rgba(255,255,255,.2);border-radius:20px}
+        .search-box{margin-bottom:2rem;text-align:center}
+        .search-box input{width:100%;max-width:450px;padding:1.2rem 2rem;font-size:1.1rem;border:none;border-radius:50px;box-shadow:0 10px 40px rgba(0,0,0,.2);outline:none}
+        .categories{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:2.5rem}
+        .category-btn{padding:1rem 1.8rem;background:rgba(255,255,255,.9);border:none;border-radius:30px;font-weight:600;cursor:pointer;transition:all .3s;box-shadow:0 5px 20px rgba(0,0,0,.15)}
+        .category-btn:hover,.category-btn.active{background:#25D366;color:white;transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,211,102,.4)}
+        .stickers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.8rem;padding-bottom:3rem}
+        .sticker-card{background:white;border-radius:25px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.15);transition:all .4s ease;cursor:pointer;position:relative;aspect-ratio:1}
+        .sticker-card:hover{transform:translateY(-20px) scale(1.05);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+        .sticker-img{width:100%;height:75%;display:flex;align-items:center;justify-content:center;font-size:4.5rem;padding:1.2rem;background:#f8f9fa}
+        .sticker-name{padding:1rem;text-align:center;font-weight:700;font-size:.9rem;color:#333;background:rgba(255,255,255,.95);height:25%}
+        .download-btn{position:absolute;top:12px;right:12px;width:50px;height:50px;border-radius:50%;background:#25D366;color:white;border:none;font-size:1.4rem;font-weight:bold;cursor:pointer;opacity:0;transition:all .3s;transform:scale(.8)}
+        .sticker-card:hover .download-btn{opacity:1;transform:scale(1)}
+        .whatsapp-share{display:block;margin:3rem auto 2rem;padding:1.5rem 4rem;background:#25D366;color:white;border:none;border-radius:50px;font-size:1.4rem;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 15px 40px rgba(37,211,102,.4);transition:all .3s}
+        .whatsapp-share:hover{transform:translateY(-5px);box-shadow:0 25px 50px rgba(37,211,102,.6)}
+        @media(max-width:768px){.stickers-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1.5rem}.header h1{font-size:2.2rem}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐱 CRAZY ANIMAL STICKERS</h1>
+        <p>100+ Wild WhatsApp Stickers - LOADS INSTANTLY!</p>
+    </div>
+    <div class="container">
+        <div class="stats">Total: <span id="totalCount">100</span> | Showing: <span id="currentCount">48</span></div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 cat, dog, panda, lion, fox...">
+        </div>
+        <div class="categories">
+            <button class="category-btn active" data-category="all">🐾 ALL</button>
+            <button class="category-btn" data-category="cat">🐱 CATS</button>
+            <button class="category-btn" data-category="dog">🐶 DOGS</button>
+            <button class="category-btn" data-category="cute">🐼 CUTE</button>
+            <button class="category-btn" data-category="wild">🦁 WILD</button>
+            <button class="category-btn" data-category="funny">😂 FUNNY</button>
+        </div>
+        <div class="stickers-grid" id="stickersGrid"></div>
+        <a href="#" class="whatsapp-share" id="shareBtn">📱 Share Animal Pack</a>
+    </div>
+
+    <script>
+        const stickers = [
+            // CATS (25)
+            {img:'🐱',name:'Sassy Cat',cat:'cat'},
+            {img:'😻',name:'Love Cat',cat:'cat'},
+            {img:'😿',name:'Sad Kitty',cat:'cat'},
+            {img:'😸',name:'Grin Cat',cat:'cat'},
+            {img:'🙀',name:'Shock Cat',cat:'cat'},
+            {img:'😹',name:'Laugh Cat',cat:'cat'},
+            {img:'😺',name:'Smile Cat',cat:'cat'},
+            {img:'🐱',name:'Cool Cat',cat:'cat'},
+            {img:'😼',name:'Smug Cat',cat:'cat'},
+            {img:'🐈',name:'Cat Face',cat:'cat'},
+            {img:'🐈‍⬛',name:'Black Cat',cat:'cat'},
+            {img:'🐾',name:'Cat Paw',cat:'cat'},
+            {img:'🐱',name:'Sleep Cat',cat:'cat'},
+            {img:'😻',name:'Cute Cat',cat:'cat'},
+            {img:'🙀',name:'Scary Cat',cat:'cat'},
+            {img:'😸',name:'Happy Cat',cat:'cat'},
+            {img:'🐱',name:'Party Cat',cat:'cat'},
+            {img:'😼',name:'Boss Cat',cat:'cat'},
+            {img:'🐈',name:'Fluffy Cat',cat:'cat'},
+            {img:'🐱',name:'Angry Cat',cat:'cat'},
+            {img:'😻',name:'Sweet Cat',cat:'cat'},
+            {img:'🐾',name:'Paw Print',cat:'cat'},
+            {img:'🐱',name:'Lazy Cat',cat:'cat'},
+            {img:'😹',name:'Funny Cat',cat:'cat'},
+            {img:'🐈‍⬛',name:'Magic Cat',cat:'cat'},
+
+            // DOGS (25)
+            {img:'🐶',name:'Happy Dog',cat:'dog'},
+            {img:'🐕',name:'Good Boy',cat:'dog'},
+            {img:'🐩',name:'Poodle',cat:'dog'},
+            {img:'🐕‍🦺',name:'Hero Dog',cat:'dog'},
+            {img:'🐶',name:'Puppy',cat:'dog'},
+            {img:'🐕',name:'Loyal Dog',cat:'dog'},
+            {img:'🐩',name:'Fancy Dog',cat:'dog'},
+            {img:'🐕‍🦺',name:'Smart Dog',cat:'dog'},
+            {img:'🐶',name:'Crazy Dog',cat:'dog'},
+            {img:'🐕',name:'Big Dog',cat:'dog'},
+            {img:'🐩',name:'Dance Dog',cat:'dog'},
+            {img:'🐕‍🦺',name:'Work Dog',cat:'dog'},
+            {img:'🐶',name:'Sleep Dog',cat:'dog'},
+            {img:'🐕',name:'Funny Dog',cat:'dog'},
+            {img:'🐩',name:'Royal Dog',cat:'dog'},
+            {img:'🐶',name:'Party Dog',cat:'dog'},
+            {img:'🐕',name:'Best Dog',cat:'dog'},
+            {img:'🐩',name:'Cute Dog',cat:'dog'},
+            {img:'🐕‍🦺',name:'Brave Dog',cat:'dog'},
+            {img:'🐶',name:'Sweet Dog',cat:'dog'},
+            {img:'🐕',name:'Fast Dog',cat:'dog'},
+            {img:'🐩',name:'Fluffy Dog',cat:'dog'},
+            {img:'🐶',name:'Baby Dog',cat:'dog'},
+            {img:'🐕',name:'Strong Dog',cat:'dog'},
+            {img:'🐩',name:'Magic Dog',cat:'dog'},
+
+            // CUTE (20)
+            {img:'🐼',name:'Panda Hug',cat:'cute'},
+            {img:'🐰',name:'Bunny Hop',cat:'cute'},
+            {img:'🐭',name:'Mouse Love',cat:'cute'},
+            {img:'🐹',name:'Hamster',cat:'cute'},
+            {img:'🐿️',name:'Squirrel',cat:'cute'},
+            {img:'🦔',name:'Hedgehog',cat:'cute'},
+            {img:'🐢',name:'Turtle',cat:'cute'},
+            {img:'🐠',name:'Fish',cat:'cute'},
+            {img:'🐳',name:'Whale',cat:'cute'},
+            {img:'🐙',name:'Octopus',cat:'cute'},
+            {img:'🐼',name:'Sleepy Panda',cat:'cute'},
+            {img:'🐰',name:'Fluffy Bunny',cat:'cute'},
+            {img:'🐭',name:'Tiny Mouse',cat:'cute'},
+            {img:'🐹',name:'Happy Hamster',cat:'cute'},
+            {img:'🐿️',name:'Nut Squirrel',cat:'cute'},
+            {img:'🦔',name:'Cute Spike',cat:'cute'},
+            {img:'🐢',name:'Slow Turtle',cat:'cute'},
+            {img:'🐠',name:'Rainbow Fish',cat:'cute'},
+            {img:'🐳',name:'Baby Whale',cat:'cute'},
+            {img:'🐙',name:'Friendly Octo',cat:'cute'},
+
+            // WILD (20)
+            {img:'🦁',name:'Lion Roar',cat:'wild'},
+            {img:'🐯',name:'Tiger Striped',cat:'wild'},
+            {img:'🐻',name:'Bear Hug',cat:'wild'},
+            {img:'🐺',name:'Wolf Howl',cat:'wild'},
+            {img:'🦊',name:'Fox Sneak',cat:'wild'},
+            {img:'🐍',name:'Snake',cat:'wild'},
+            {img:'🦅',name:'Eagle',cat:'wild'},
+            {img:'🐊',name:'Crocodile',cat:'wild'},
+            {img:'🦈',name:'Shark',cat:'wild'},
+            {img:'🐘',name:'Elephant',cat:'wild'},
+            {img:'🦒',name:'Giraffe',cat:'wild'},
+            {img:'🦓',name:'Zebra',cat:'wild'},
+            {img:'🐪',name:'Camel',cat:'wild'},
+            {img:'🦘',name:'Kangaroo',cat:'wild'},
+            {img:'🐸',name:'Frog Jump',cat:'wild'},
+            {img:'🦋',name:'Butterfly',cat:'wild'},
+            {img:'🐝',name:'Bee Buzz',cat:'wild'},
+            {img:'🦜',name:'Parrot',cat:'wild'},
+            {img:'🐙',name:'Wild Octo',cat:'wild'},
+            {img:'🦈',name:'Big Shark',cat:'wild'},
+
+            // FUNNY (10)
+            {img:'🤪🐱',name:'Crazy Cat',cat:'funny'},
+            {img:'😂🐶',name:'Laugh Dog',cat:'funny'},
+            {img:'😜🐱',name:'Silly Cat',cat:'funny'},
+            {img:'🤡🐶',name:'Clown Dog',cat:'funny'},
+            {img:'😵🐱',name:'Dizzy Cat',cat:'funny'},
+            {img:'🤯🐶',name:'Shock Dog',cat:'funny'},
+            {img:'💀🐱',name:'Dead Cat',cat:'funny'},
+            {img:'👀🐶',name:'Spy Dog',cat:'funny'},
+            {img:'🤢🐱',name:'Sick Cat',cat:'funny'},
+            {img:'🤮🐶',name:'Vomit Dog',cat:'funny'}
+        ];
+
+        const grid = document.getElementById('stickersGrid');
+        const search = document.getElementById('searchInput');
+        const cats = document.querySelectorAll('.category-btn');
+        const count = document.getElementById('currentCount');
+        let activeCat = 'all';
+
+        function showStickers(){
+            let list = stickers;
+            if(activeCat!=='all') list = stickers.filter(s=>s.cat===activeCat);
+            const term = search.value.toLowerCase();
+            if(term) list = list.filter(s=>s.name.toLowerCase().includes(term));
+            
+            grid.innerHTML = '';
+            list.slice(0,48).forEach(s=>{
+                const card = document.createElement('div');
+                card.className = 'sticker-card';
+                card.innerHTML = `
+                    <div class="sticker-img">${s.img}</div>
+                    <div class="sticker-name">${s.name}</div>
+                    <button class="download-btn" onclick="saveIt('${s.img}','${s.name}')">⬇️</button>
+                `;
+                grid.appendChild(card);
+            });
+            count.textContent = Math.min(list.length,48);
+        }
+
+        window.saveIt = (img,name)=>{
+            const a = document.createElement('a');
+            a.href = 'data:image/svg+xml;base64,'+btoa(`
+                <svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="512" height="512" rx="50" fill="white" stroke="#ddd" stroke-width="10"/>
+                    <text x="256" y="320" font-family="Arial Black, sans-serif" font-size="300" fill="#333" text-anchor="middle" dominant-baseline="middle">${img}</text>
+                    <text x="256" y="450" font-family="Arial, sans-serif" font-size="40" fill="#666" text-anchor="middle" dominant-baseline="middle">${name}</text>
+                </svg>
+            `);
+            a.download = `crazy-animal-${name.replace(/[^a-z]/gi,'')}.png`;
+            a.click();
+            setTimeout(()=>window.open(`https://wa.me/?text=🐱 Crazy ${name} sticker! 🔥`),500);
+        };
+
+        search.oninput = showStickers;
+        cats.forEach(btn=>btn.onclick=()=>{
+            activeCat = btn.dataset.category;
+            cats.forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            showStickers();
+        });
+        document.getElementById('shareBtn').onclick = e=>{
+            e.preventDefault();
+            window.open('https://wa.me/?text=🐱 100 CRAZY ANIMAL STICKERS! 🔥');
+        };
+
+        showStickers();
+    </script>
+</body>
+</html>
